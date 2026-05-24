@@ -1,0 +1,29 @@
+.not-found {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  padding-top: 120px;
+  padding-bottom: 80px;
+}
+
+.not-found-inner {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.not-found-inner h1 {
+  margin-bottom: 16px;
+}
+
+.not-found-inner p {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}

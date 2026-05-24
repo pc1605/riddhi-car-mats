@@ -1,0 +1,55 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* Splash Screen */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-base);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.splash-logo {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+.splash-line {
+  width: 120px;
+  height: 2px;
+  overflow: visible;
+}
+
+.error-boundary {
+  padding-top: 140px;
+  padding-bottom: 80px;
+  text-align: center;
+  min-height: 50vh;
+}
+
+.error-boundary h1 {
+  margin-bottom: 12px;
+}
+
+.error-boundary p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}

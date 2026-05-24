@@ -1,0 +1,167 @@
+.car-detail {
+  padding-top: 100px;
+}
+
+.car-detail-header {
+  margin-bottom: 48px;
+}
+
+.car-detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.car-detail-breadcrumb a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.car-detail-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.car-detail-breadcrumb .separator {
+  color: var(--text-muted);
+}
+
+.car-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.car-detail-title h1 {
+  font-size: 40px;
+  margin: 0;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+}
+
+.car-detail-title .badge {
+  margin-bottom: 0;
+}
+
+.car-detail-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.product-gallery {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  margin-bottom: 40px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 600px;
+  min-height: 280px;
+  background: #0a0a0a;
+}
+
+.car-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.car-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.meta-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+}
+
+.meta-card-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.meta-card-value {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.meta-card-value.gold {
+  color: var(--gold);
+  font-size: 24px;
+}
+
+/* Mobile Sticky Bar */
+.mobile-sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--gold-border);
+  padding: 16px var(--container-px);
+  z-index: 40;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-sticky-bar .price {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.mobile-sticky-bar .price span {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .car-detail {
+    padding-top: 80px;
+  }
+
+  .car-detail-title h1 {
+    font-size: 28px;
+  }
+
+  .car-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .car-detail-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mobile-sticky-bar {
+    display: flex;
+  }
+
+  /* Add space for sticky bar */
+  .car-detail {
+    padding-bottom: 100px;
+  }
+}

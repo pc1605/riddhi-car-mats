@@ -1,0 +1,77 @@
+.supported-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.brand-group-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  background: var(--bg-surface);
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-title h3 {
+  font-size: 19px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.car-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(224, 183, 114, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.car-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.car-list li {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.3s ease;
+}
+
+.car-list li:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.car-list li:last-child {
+  border-bottom: none;
+}
+
+.car-name {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.car-segment {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
