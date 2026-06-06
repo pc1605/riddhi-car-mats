@@ -3,7 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { matDesigns, matColors } from '../../data/cars';
 import './MatPreview.css';
 
-export default function MatPreview({ carImage }) {
+interface MatPreviewProps {
+  carImage: string;
+}
+
+export default function MatPreview({ carImage }: MatPreviewProps) {
   const [selectedDesign, setSelectedDesign] = useState(matDesigns[0].id);
   const [selectedColor, setSelectedColor] = useState(matColors[0].id);
 
@@ -26,7 +30,7 @@ export default function MatPreview({ carImage }) {
               transition={{ duration: 0.3 }}
               style={{
                 background: `linear-gradient(135deg, ${activeColor?.hex || '#1a1a1a'}cc 0%, ${activeColor?.hex || '#1a1a1a'}99 100%)`,
-                mixBlendMode: 'multiply',
+                mixBlendMode: 'multiply' as React.CSSProperties['mixBlendMode'],
               }}
             />
           </AnimatePresence>

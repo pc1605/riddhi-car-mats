@@ -1,7 +1,13 @@
 import { motion } from 'framer-motion';
 import { item } from '../../utils/animations';
 
-export default function SectionHeading({ badge, title, subtitle }) {
+interface SectionHeadingProps {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+}
+
+export default function SectionHeading({ badge, title, subtitle }: SectionHeadingProps) {
   return (
     <motion.div
       style={{ textAlign: 'center', marginBottom: 60 }}

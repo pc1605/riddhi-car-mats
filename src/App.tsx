@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar/Navbar';
@@ -12,14 +12,10 @@ import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import SupportedCars from './pages/SupportedCars';
 import NotFound from './pages/NotFound';
-import { BRAND } from './data/brand';
-import { useReducedMotion } from './hooks/useReducedMotion';
 import ScrollManager from './components/ScrollManager/ScrollManager';
 import { ROUTES } from './constants/routes';
 import SplashScreen from './components/SplashScreen/SplashScreen';
 import './App.css';
-
-
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -38,7 +34,7 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(!sessionStorage.getItem('visited'));
+  const [loading, setLoading] = useState<boolean>(!sessionStorage.getItem('visited'));
 
   const handleSplashComplete = () => {
     setLoading(false);

@@ -9,7 +9,7 @@ import './SupportedCars.css';
 
 export default function SupportedCars() {
   // Group by brand
-  const groupedCars = cars.reduce((acc, car) => {
+  const groupedCars = cars.reduce<Record<string, typeof cars>>((acc, car) => {
     if (!acc[car.brand]) acc[car.brand] = [];
     acc[car.brand].push(car);
     return acc;
@@ -35,7 +35,7 @@ export default function SupportedCars() {
         <div className="container">
           <motion.div className="supported-grid" variants={container} initial="hidden" animate="show">
             {activeBrands.map(brand => (
-              <motion.div key={brand} id={`brand-${brand.toLowerCase().replace(/\\s+/g, '-')}`} className="brand-group-card" variants={item}>
+              <motion.div key={brand} id={`brand-${brand.toLowerCase().replace(/\s+/g, '-')}`} className="brand-group-card" variants={item}>
                 <div className="brand-title">
                   <h3>{brand}</h3>
                   <span className="car-count">{groupedCars[brand].length} Models</span>

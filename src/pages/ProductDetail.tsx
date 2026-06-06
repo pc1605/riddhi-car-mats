@@ -9,7 +9,7 @@ import { ROUTES } from '../constants/routes';
 import './ProductDetail.css';
 
 export default function ProductDetail() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const product = products.find((p) => p.id === id);
 
@@ -25,7 +25,7 @@ export default function ProductDetail() {
   }
 
   // Group supported cars by brand for display
-  const carsByBrand = cars.reduce((acc, car) => {
+  const carsByBrand = cars.reduce<Record<string, typeof cars>>((acc, car) => {
     if (!acc[car.brand]) acc[car.brand] = [];
     acc[car.brand].push(car);
     return acc;

@@ -2,11 +2,15 @@ const NAVBAR_OFFSET = 96;
 const MAX_ATTEMPTS = 50;
 const RETRY_MS = 50;
 
+interface ScrollOptions {
+  offset?: number;
+}
+
 /**
  * Scroll to an element by hash id. Retries until the target exists (SPA route mount / splash).
  * @returns cleanup function
  */
-export function scrollToHash(hash, { offset = NAVBAR_OFFSET } = {}) {
+export function scrollToHash(hash: string | null | undefined, { offset = NAVBAR_OFFSET }: ScrollOptions = {}): () => void {
   const id = (hash || '').replace(/^#/, '');
   if (!id) return () => {};
 
@@ -40,9 +44,9 @@ export function scrollToHash(hash, { offset = NAVBAR_OFFSET } = {}) {
 /** React Router `to` — "How It Works" exists only on Home */
 export const HOME_HASH = {
   howItWorks: { pathname: '/', hash: '#how-it-works' },
-};
+} as const;
 
 /** Footer contact section — same hash on any page */
-export function footerContactHash(pathname) {
-  return { pathname, hash: '#footer-contact' };
+export function footerContactHash(pathname: string) {
+  return { pathname, hash: '#footer-contact' } as const;
 }

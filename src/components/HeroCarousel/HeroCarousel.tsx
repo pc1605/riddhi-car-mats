@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const heroImages = [
@@ -34,14 +34,14 @@ export default function HeroCarousel() {
     return () => clearInterval(timer);
   }, [advance, reducedMotion]);
 
-  const slideVariants = reducedMotion
+  const slideVariants: Variants = reducedMotion
     ? {
         enter: { opacity: 0 },
         center: { opacity: 1 },
         exit: { opacity: 0 },
       }
     : {
-        enter: (dir) => ({
+        enter: (dir: number) => ({
           x: dir > 0 ? '100%' : '-100%',
           opacity: 0,
         }),
@@ -49,7 +49,7 @@ export default function HeroCarousel() {
           x: 0,
           opacity: 1,
         },
-        exit: (dir) => ({
+        exit: (dir: number) => ({
           x: dir > 0 ? '-100%' : '100%',
           opacity: 0,
         }),

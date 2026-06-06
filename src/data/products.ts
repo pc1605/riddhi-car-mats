@@ -1,4 +1,6 @@
-export const products = [
+import type { Product } from '../types/data';
+
+export const products: Product[] = [
   {
     id: 'riddhi-premium-mats',
     name: 'Riddhi Premium Mats',
@@ -69,4 +71,3 @@ export const products = [
     ]
   }
 ];
-

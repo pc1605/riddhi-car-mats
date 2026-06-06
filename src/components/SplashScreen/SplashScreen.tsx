@@ -3,7 +3,11 @@ import { motion } from 'framer-motion';
 import { BRAND } from '../../data/brand';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-export default function SplashScreen({ onComplete }) {
+interface SplashScreenProps {
+  onComplete: () => void;
+}
+
+export default function SplashScreen({ onComplete }: SplashScreenProps) {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {

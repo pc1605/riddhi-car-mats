@@ -23,7 +23,6 @@ export default function Home() {
     <motion.div {...pageTransition}>
       {/* ── Hero ── */}
       <section className="hero">
-        {/* Auto-swiping image carousel background */}
         <div className="hero-viewer-bg">
           <HeroCarousel />
         </div>
@@ -103,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Quality Section (New) ── */}
+      {/* ── Quality Section ── */}
       <section className="section" style={{ background: 'var(--bg-surface)' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 800, margin: '0 auto' }}>
           <motion.div

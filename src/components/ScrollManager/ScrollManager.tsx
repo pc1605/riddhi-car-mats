@@ -2,10 +2,14 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { scrollToHash } from '../../utils/scrollToHash';
 
+interface ScrollManagerProps {
+  enabled: boolean;
+}
+
 /**
  * Scroll to top on route change; scroll to hash when URL has #anchor.
  */
-export default function ScrollManager({ enabled }) {
+export default function ScrollManager({ enabled }: ScrollManagerProps) {
   const { pathname, hash, search } = useLocation();
 
   useEffect(() => {

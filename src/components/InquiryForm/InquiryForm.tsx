@@ -1,36 +1,49 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { BRAND } from '../../data/brand';
 import { buildInquiryMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 import './InquiryForm.css';
 
-const fieldVariant = {
+const fieldVariant: Variants = {
   hidden: { opacity: 0, x: -30 },
-  show: (i) => ({
+  show: (i: number) => ({
     opacity: 1,
     x: 0,
     transition: { duration: 0.4, delay: i * 0.1, ease: 'easeOut' },
   }),
 };
 
-function validatePhone(phone) {
+function validatePhone(phone: string) {
   const digits = phone.replace(/\D/g, '');
   return digits.length >= 10;
 }
 
-export default function InquiryForm({ carName, productName }) {
+interface FormState {
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  [key: string]: string;
+}
+
+interface InquiryFormProps {
+  carName?: string;
+  productName?: string;
+}
+
+export default function InquiryForm({ carName, productName }: InquiryFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormState>({
     name: '', phone: '', email: '', message: '',
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     if (error) setError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -56,7 +69,13 @@ export default function InquiryForm({ carName, productName }) {
     setSubmitted(true);
   };
 
-  const fields = [
+  const fields: Array<{
+    name: keyof FormState;
+    label: string;
+    type: string;
+    placeholder: string;
+    required: boolean;
+  }> = [
     { name: 'name', label: 'Your Name', type: 'text', placeholder: 'John Doe', required: true },
     { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+91 98765 43210', required: true },
     { name: 'email', label: 'Email (Optional)', type: 'email', placeholder: 'john@example.com', required: false },
@@ -101,13 +120,13 @@ export default function InquiryForm({ carName, productName }) {
                   id={`inquiry-${field.name}`}
                   className="form-input"
                   type={field.type}
-                  name={field.name}
+                  name={field.name as string}
                   placeholder={field.placeholder}
                   value={form[field.name]}
                   onChange={handleChange}
                   required={field.required}
                   aria-required={field.required}
-                  autoComplete={field.name === 'phone' ? 'tel' : field.name}
+                  autoComplete={field.name === 'phone' ? 'tel' : (field.name as React.HTMLInputAutoCompleteAttribute)}
                 />
               </motion.div>
             ))}

@@ -7,10 +7,15 @@ import 'swiper/css/pagination';
 import 'swiper/css/zoom';
 import './ImageSwiper.css';
 
-export default function ImageSwiper({ className = '', images = [] }) {
+interface ImageSwiperProps {
+  className?: string;
+  images: string[];
+}
+
+export default function ImageSwiper({ className = '', images = [] }: ImageSwiperProps) {
   if (!images || images.length === 0) return null;
 
-  const preventSelect = (e) => e.preventDefault();
+  const preventSelect = (e: React.DragEvent) => e.preventDefault();
 
   return (
     <div
@@ -22,7 +27,7 @@ export default function ImageSwiper({ className = '', images = [] }) {
         style={{
           '--swiper-navigation-color': '#d4af37',
           '--swiper-pagination-color': '#d4af37',
-        }}
+        } as React.CSSProperties}
         zoom
         navigation
         keyboard={{ enabled: true }}

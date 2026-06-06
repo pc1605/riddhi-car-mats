@@ -2,9 +2,14 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { item } from '../../utils/animations';
 import { ROUTES } from '../../constants/routes';
+import type { Product } from '../../types/data';
 import './ProductCard.css';
 
-export default function ProductCard({ product }) {
+interface ProductCardProps {
+  product: Product;
+}
+
+export default function ProductCard({ product }: ProductCardProps) {
   const highlight = product.features?.[0] ?? product.category;
 
   return (

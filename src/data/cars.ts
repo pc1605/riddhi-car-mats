@@ -1,4 +1,6 @@
-export const cars = [
+import type { Car, MatDesign, MatColor } from '../types/data';
+
+export const cars: Car[] = [
   {
     id: 'swift-2024',
     name: 'Maruti Swift',
@@ -117,13 +119,13 @@ export const cars = [
   { id: 'wrangler-2024', name: 'Jeep Wrangler', brand: 'Jeep', year: 2024, segment: 'SUV', image: '' }
 ];
 
-export const matDesigns = [
+export const matDesigns: MatDesign[] = [
   { id: 'diamond', name: 'Diamond Stitch', color: '#1a1a1a' },
   { id: 'hexagon', name: 'Hexagon Weave', color: '#2a2a2e' },
   { id: 'classic', name: 'Classic Leather', color: '#3a2a1a' },
 ];
 
-export const matColors = [
+export const matColors: MatColor[] = [
   { id: 'black', name: 'Carbon Black', hex: '#1a1a1a' },
   { id: 'beige', name: 'Ivory Beige', hex: '#C4B69C' },
   { id: 'brown', name: 'Espresso Brown', hex: '#5C3317' },
@@ -131,7 +133,7 @@ export const matColors = [
   { id: 'grey', name: 'Storm Grey', hex: '#505055' },
 ];
 
-export const brands = [
+export const brands: string[] = [
   'Maruti Suzuki', 'Hyundai', 'Tata', 'Honda',
   'Toyota', 'Mahindra', 'Kia', 'MG', 'Force Motors', 'Citroën',
   'Renault', 'Nissan', 'Volkswagen', 'Skoda', 'Jeep'

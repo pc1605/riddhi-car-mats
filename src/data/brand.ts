@@ -1,5 +1,7 @@
+import type { BrandInfo } from '../types/data';
+
 /** Single source of truth for brand & contact (override via .env) */
-export const BRAND = {
+export const BRAND: BrandInfo = {
   name: import.meta.env.VITE_BRAND_NAME || 'Riddhi Car Mats',
   shortName: import.meta.env.VITE_BRAND_SHORT_NAME || 'RiddhiMats',
   tagline: import.meta.env.VITE_BRAND_TAGLINE || 'Premium Floor Mats for Every Car',

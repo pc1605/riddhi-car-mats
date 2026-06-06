@@ -1,14 +1,23 @@
 import { BRAND } from '../data/brand';
 
+export interface InquiryMessageParams {
+  name: string;
+  phone: string;
+  email?: string;
+  message?: string;
+  productName?: string;
+  carName?: string;
+}
+
 /**
  * Build a WhatsApp click-to-chat URL with a prefilled message.
  */
-export function buildWhatsAppUrl(text) {
+export function buildWhatsAppUrl(text: string): string {
   const encoded = encodeURIComponent(text);
   return `https://wa.me/${BRAND.whatsapp}?text=${encoded}`;
 }
 
-export function buildInquiryMessage({ name, phone, email, message, productName, carName }) {
+export function buildInquiryMessage({ name, phone, email, message, productName, carName }: InquiryMessageParams): string {
   const lines = [
     `Hi, I'd like a quote from ${BRAND.name}.`,
     '',

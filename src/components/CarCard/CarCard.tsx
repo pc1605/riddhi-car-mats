@@ -1,13 +1,18 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { item } from '../../utils/animations';
+import type { Car } from '../../types/data';
 import './CarCard.css';
 
-export default function CarCard({ car }) {
+interface CarCardProps {
+  car: Car;
+}
+
+export default function CarCard({ car }: CarCardProps) {
   return (
     <motion.div variants={item}>
       <Link to={`/car/${car.id}`} style={{ display: 'block' }}>
-        <div className="car-card">
+        <article className="car-card">
           <div className="car-card-image">
             <span className="car-card-badge">{car.segment}</span>
             <img src={car.image} alt={car.name} loading="lazy" />
@@ -21,7 +26,7 @@ export default function CarCard({ car }) {
           <div className="car-card-cta">
             <span className="btn btn-primary">Preview Mats</span>
           </div>
-        </div>
+        </article>
       </Link>
     </motion.div>
   );

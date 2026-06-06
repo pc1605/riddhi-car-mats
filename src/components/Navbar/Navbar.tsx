@@ -13,7 +13,7 @@ export default function Navbar() {
   const { scrollY } = useScroll();
   const location = useLocation();
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
+  useMotionValueEvent(scrollY, 'change', (latest: number) => {
     setScrolled(latest > 50);
   });
 
@@ -22,7 +22,7 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const isActive = (path) => (location.pathname === path ? 'active' : '');
+  const isActive = (path: string) => (location.pathname === path ? 'active' : '');
 
   const navLinks = [
     { path: ROUTES.HOME, label: 'Home' },
